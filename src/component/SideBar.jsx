@@ -6,15 +6,17 @@ export default function SideBar({ setFilter, filter }) {
   ];
 
   return (
-    <div className="h-screen w-64 bg-blue-700 text-white p-5">
-      <h1 className="text-2xl font-bold mb-6">My Todo List</h1>
+    <div className="bg-blue-700 text-white p-5 w-full md:w-64 md:h-screen">
+      <h1 className="text-2xl font-bold mb-4 md:mb-6 text-center md:text-left">
+        My Todo List
+      </h1>
 
-      <ul className="space-y-3">
+      <ul className="flex flex-col space-y-3">
         {menu.map((item) => (
           <li
             key={item.value}
             onClick={() => setFilter(item.value)}
-            className={`p-2 rounded cursor-pointer transition ${
+            className={`p-2 rounded cursor-pointer transition text-center md:text-left ${
               filter === item.value
                 ? "bg-orange-500"
                 : "hover:bg-blue-500"
